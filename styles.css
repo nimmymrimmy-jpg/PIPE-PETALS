@@ -2163,3 +2163,52 @@ footer {
   .cursor, .cursor-trail { display: none !important; }
   body.has-cursor { cursor: auto; }
 }
+
+
+/* ---------- Account and authentication ---------- */
+.account-button {
+  border: 1px solid var(--line-strong);
+  padding: 9px 15px;
+  font: 600 11px var(--sans);
+  letter-spacing: .04em;
+  color: var(--ink);
+  background: transparent;
+  transition: background .25s, color .25s;
+}
+.account-button:hover { background: var(--ink); color: #fff; }
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 18px;
+  background: rgba(32,34,29,.58); opacity: 0; visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+.auth-overlay.open { opacity: 1; visibility: visible; }
+.auth-panel {
+  position: relative; width: min(460px,100%); max-height: 92vh; overflow: auto;
+  background: var(--paper); padding: 34px; box-shadow: var(--shadow-soft);
+}
+.auth-panel h2 { font: 500 30px var(--serif); margin: 5px 0 22px; }
+.auth-close { position: absolute; top: 12px; right: 17px; font-size: 27px; color: var(--muted); }
+.auth-tabs,.auth-methods { display: flex; gap: 8px; margin-bottom: 18px; }
+.auth-tab,.auth-method {
+  flex: 1; padding: 11px; border: 1px solid var(--line); font: 600 11px var(--sans);
+}
+.auth-tab.active,.auth-method.active { background: var(--ink); color: white; border-color: var(--ink); }
+.auth-form { display: flex; flex-direction: column; gap: 10px; }
+.auth-form label { font-size: 11px; color: var(--muted); margin-top: 5px; }
+.auth-form input {
+  width: 100%; padding: 13px 12px; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--ink); font: 13px var(--sans); border-radius: 2px;
+}
+.auth-submit { width: 100%; justify-content: center; margin-top: 8px; }
+.auth-text-button { color: var(--rose-deep); font-size: 11px; text-decoration: underline; padding: 9px; }
+.auth-note,.auth-privacy { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.auth-status { min-height: 20px; margin-top: 12px; font-size: 11px; color: var(--rose-deep); overflow-wrap: anywhere; }
+.account-panel { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; font-size: 12px; }
+.account-panel a { display: block; color: var(--rose-deep); margin: 10px 0; }
+.auth-privacy { margin: 16px 0 0; }
+#recaptcha-container { min-height: 1px; }
+@media(max-width:640px) {
+  .account-button { padding: 8px 10px; font-size: 10px; }
+  .auth-panel { padding: 28px 20px; }
+}
