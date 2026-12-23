@@ -615,7 +615,7 @@ function bindEvents() {
       return;
     }
     const lines = cart
-      .map((x) => `${x.name} × `${x.qty} — `${money(x.price * x.qty)}`)
+      .map((x) => `${x.name} × ${x.qty} — ${money(x.price * x.qty)}`)
       .join("\n");
     const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
     let orderReference = "";
@@ -631,13 +631,13 @@ function bindEvents() {
           status: "Pending",
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        orderReference = `\nOrder reference: `${order.id}`;
+        orderReference = `\nOrder reference: ${order.id}`;
       }
     } catch (error) {
       console.error("Could not save customer order:", error);
       alert("We couldn't save your order to your account, but you can still continue to WhatsApp.");
     }
-    const msg = `Hello Pipe Petals! I'd like to place an order:\n`${lines}\nSubtotal: `${money(total)}`${orderReference}\n\nPlease confirm availability, delivery charges and payment details.`;
+    const msg = `Hello Pipe Petals! I'd like to place an order:\n${lines}\nSubtotal: ${money(total)}${orderReference}\n\nPlease confirm availability, delivery charges and payment details.`;
     openWhatsApp(msg);
   });
 
