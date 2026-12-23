@@ -3,7 +3,7 @@
  * Replace demo products, prices and WHATSAPP_NUMBER before launch.
  */
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Digits only, country code included
+const WHATSAPP_NUMBER = "917330834578"; // Business WhatsApp: India country code + number
 
 const products = [
   {
