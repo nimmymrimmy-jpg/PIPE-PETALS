@@ -72,9 +72,9 @@
   }
 
   $("emailRegister").addEventListener("click", () => {
-    registering = true;
-    $("emailAuthSubmit").textContent = "Create account";
-    $("emailRegister").textContent = "Already have an account? Log in";
+    registering = !registering;
+    $("emailAuthSubmit").textContent = registering ? "Create account" : "Login";
+    $("emailRegister").textContent = registering ? "Already have an account? Log in" : "New here? Create an account";
   });
   $("emailAuthForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -91,7 +91,6 @@
       showAccount(result.user,"customer");
     } catch (error) { authError(error); }
   });
-  $("emailRegister").addEventListener("dblclick", () => {});
   $("sendOtp").addEventListener("click", async () => {
     if (!requireConfig()) return;
     try {
@@ -127,12 +126,15 @@
     $("openAuth").textContent = "Login";
     status("You have signed out.");
   });
-  firebase.auth().onAuthStateChanged(async (user) => {
-    if (!user || !configured) return;
-    try {
-      const snap = await firebase.firestore().collection("users").doc(user.uid).get();
-      showAccount(user, snap.exists && snap.data().role === "admin" ? "admin" : "customer");
-    } catch (_) { showAccount(user,"customer"); }
-  });
-  if (!configured) console.info("PIPE PETALS: add Firebase web-app settings to firebase-config.js to activate authentication.");
+  if (configured) {
+    firebase.auth().onAuthStateChanged(async (user) => {
+      if (!user) return;
+      try {
+        const snap = await firebase.firestore().collection("users").doc(user.uid).get();
+        showAccount(user, snap.exists && snap.data().role === "admin" ? "admin" : "customer");
+      } catch (_) { showAccount(user,"customer"); }
+    });
+  } else {
+    console.info("PIPE PETALS: add Firebase web-app settings to firebase-config.js to activate authentication.");
+  }
 })();
