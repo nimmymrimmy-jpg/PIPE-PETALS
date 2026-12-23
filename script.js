@@ -608,17 +608,36 @@ function bindEvents() {
     }
   });
 
-  // Checkout
-  document.getElementById("checkout")?.addEventListener("click", () => {
+  // Checkout: save an order for signed-in customers, then open WhatsApp.
+  document.getElementById("checkout")?.addEventListener("click", async () => {
     if (!cart.length) {
       alert("Your bag is empty. Add something lovely first!");
       return;
     }
     const lines = cart
-      .map((x) => `${x.name} × ${x.qty} — ${money(x.price * x.qty)}`)
+      .map((x) => `${x.name} × `${x.qty} — `${money(x.price * x.qty)}`)
       .join("\n");
     const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-    const msg = `Hello Pipe Petals! I'd like to place an order:\n${lines}\nSubtotal: ${money(total)}\n\nPlease confirm availability, delivery charges and payment details.`;
+    let orderReference = "";
+    try {
+      const user = window.firebase?.apps?.length ? firebase.auth().currentUser : null;
+      if (user) {
+        const order = await firebase.firestore().collection("orders").add({
+          customerId: user.uid,
+          customerEmail: user.email || null,
+          customerPhone: user.phoneNumber || null,
+          items: cart.map((x) => ({ productId: x.id, name: x.name, price: x.price, quantity: x.qty })),
+          subtotal: total,
+          status: "Pending",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        orderReference = `\nOrder reference: `${order.id}`;
+      }
+    } catch (error) {
+      console.error("Could not save customer order:", error);
+      alert("We couldn't save your order to your account, but you can still continue to WhatsApp.");
+    }
+    const msg = `Hello Pipe Petals! I'd like to place an order:\n`${lines}\nSubtotal: `${money(total)}`${orderReference}\n\nPlease confirm availability, delivery charges and payment details.`;
     openWhatsApp(msg);
   });
 
